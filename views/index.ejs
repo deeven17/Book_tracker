@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Book Notes</title>
+</head>
+<body>
+  <h1>📚 My Book Notes</h1>
+
+  <a href="/books/new">➕ Add New Book</a>
+
+  <form method="GET" action="/">
+    <select name="sort" onchange="this.form.submit()">
+      <option value="rating DESC">Sort by Rating</option>
+      <option value="date_read DESC">Sort by Recency</option>
+      <option value="title ASC">Sort by Title</option>
+    </select>
+  </form>
+
+  <ul>
+    <% books.forEach(book => { %>
+      <li>
+        <img src="<%= book.cover_url %>" alt="cover" width="80" />
+        <h3><%= book.title %></h3>
+        <p>Author: <%= book.author %></p>
+        <p>Rating: <%= book.rating %></p>
+        <p>Review: <%= book.review %></p>
+        <p>Date Read: <%= book.date_read.toISOString().slice(0, 10) %></p>
+
+        <a href="/books/<%= book.id %>/edit">✏️ Edit</a>
+
+        <form action="/books/<%= book.id %>?_method=DELETE" method="POST" style="display:inline;">
+          <button type="submit">🗑️ Delete</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>

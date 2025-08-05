@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Edit Book</title></head>
+<body>
+  <h1>✏️ Edit Book</h1>
+  <form action="/books/<%= book.id %>?_method=PUT" method="POST">
+    <input name="title" value="<%= book.title %>" required /><br>
+    <input name="author" value="<%= book.author %>" required /><br>
+    <input name="rating" type="number" max="5" min="1" value="<%= book.rating %>" required /><br>
+    <textarea name="review" required><%= book.review %></textarea><br>
+    <input name="date_read" type="date" value="<%= book.date_read.toISOString().slice(0,10) %>" required /><br>
+    <input type="hidden" name="cover_url" value="<%= book.cover_url %>">
+    <button type="submit">Update Book</button>
+  </form>
+  <a href="/">← Back</a>
+</body>
+</html>

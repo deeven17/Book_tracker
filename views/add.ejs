@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Book</title></head>
+<body>
+  <h1>➕ Add a New Book</h1>
+  <form action="/books" method="POST">
+    <input name="title" placeholder="Title" required /><br>
+    <input name="author" placeholder="Author" required /><br>
+    <input name="rating" type="number" max="5" min="1" required /><br>
+    <textarea name="review" placeholder="Review" required></textarea><br>
+    <input name="date_read" type="date" required /><br>
+    <button type="submit">Add Book</button>
+  </form>
+  <a href="/">← Back</a>
+</body>
+</html>
